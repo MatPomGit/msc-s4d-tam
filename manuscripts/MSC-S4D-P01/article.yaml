@@ -1,0 +1,119 @@
+schema_version: 1
+metadata:
+  schema_version: 3
+  id: MSC-S4D-P01
+  title: Semantic 4D Token Attention Maps for Autonomous Navigation of Unmanned Aerial Vehicles in Global Navigation Satellite System-Degraded Environments
+  scientific_owner: Mateusz Pomianek (MatPomGit)
+  research_state: planned
+  relation: primary
+  owner:
+    mode: external
+    repository: MatPomGit/msc-s4d-tam
+    project_id: manuscripts/MSC-S4D-P01/main.tex
+  manuscript:
+    path: manuscripts/MSC-S4D-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-S4D-P01/article.yaml
+overview: |
+  # S4D-TAM manuscript
+
+  This directory is the canonical publication workspace for the S4D-TAM article.
+
+  ## Target journal
+
+  Primary target: **Journal of Field Robotics (Wiley)**, manuscript category: **Regular Article**.
+
+  The journal is a strong fit because S4D-TAM addresses sensing, world modelling, planning, learning and autonomous operation of aerial robots in unstructured and dynamically changing environments. The publication strategy assumes that the final paper will contain both theoretical development and empirical validation in representative field or field-analog conditions.
+
+  ## Source layout
+
+  - `main.tex` — root LaTeX source used to compile the manuscript;
+  - `sections/` — one `.tex` file per manuscript section;
+  - `references.bib` — BibTeX database;
+  - `PUBLICATION_PATH.md` — publication strategy and decision gates;
+  - `SUBMISSION_CHECKLIST.md` — final readiness checklist.
+
+  The previous sources in `paper/latex/` remain as historical working material. New publication-facing edits should be made in `manuscripts/MSC-S4D-P01/`.
+
+  ## Build
+
+  From this directory:
+
+  ```bash
+  latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+  ```
+
+  or, without `latexmk`:
+
+  ```bash
+  pdflatex main.tex
+  bibtex main
+  pdflatex main.tex
+  pdflatex main.tex
+  ```
+
+  Generated PDFs and auxiliary LaTeX files must not be treated as the source of record.
+
+  ## Reproducibility rule
+
+  Numerical values in final tables and figures must be generated from frozen experiment outputs. Do not manually transcribe benchmark results into the manuscript. Every final result set should be traceable to dataset manifests, configuration files, software revision and experiment artifacts.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-S4D-P01
+    study_type: methods
+    research_question: null
+    hypotheses: []
+    design:
+      type: null
+      unit_of_analysis: null
+      population: null
+      sample_size: null
+    outcomes:
+      primary: null
+      secondary: []
+    analysis:
+      methods: []
+      validation: null
+  description: ''
+  provenance: |-
+    # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
+    # Null fields are intentionally unpopulated; no facts, approvals, DOIs, or results were fabricated.
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # MSC-S4D-P01: P01 S4D-TAM
+
+    Existing S01–S08 and Issues #50–55, #62 remain the execution authority. Publication gates in [PUBLICATION_PATH.md](PUBLICATION_PATH.md) apply; do not infer submission readiness from offline evidence.
+    Programme sources: [AUTOPILOT_PLAN](../../AUTOPILOT_PLAN.md), [roadmap](../../docs/roadmap.md), [PROJECT_STATE](../../PROJECT_STATE.yaml). This index does not replace existing work packages or evidence ledgers.
+
+    | ID | Task | Acceptance | Dependency | Evidence/status |
+    | --- | --- | --- | --- | --- |
+    | T01 | S01–S03 / #50, #51, #62: admit lawful immutable TartanAir cohort and reproduce compatible external baselines; preserve sensor matrix. | Reviewable provenance, scope and decision | Current gates | NOT_VERIFIED |
+    | T02 | S04 / #52: freeze trained full and H1–H7 artifacts using separated training/calibration/test; no test tuning. | Versioned protocol, manifest, frozen criteria and tests | T01 and owner GO | NOT_VERIFIED |
+    | T03 | S05–S08 / #53, #54: paired confirmatory offline, independent reproduction, separate SIL/HIL gates; field or field-analog evidence required for current JFR path; no flight without independent authorization. | Immutable results, uncertainty, exact SHA, failure ledger | T02 and applicable authorization | NOT_VERIFIED |
+    | T04 | Reconcile scientific claims, evidence and publication decision | Reproducible PDF, novelty audit and owner decision | T03 | NOT_VERIFIED |
+
+    Next: reconcile existing evidence and Issues; select first eligible unfinished task. Do not activate HOLD, download data, launch physical tests, submit manuscripts or incur costs without applicable authorization. Preserve distinctions among simulation, offline real data, SIL, HIL and flight.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: ''
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: ''
