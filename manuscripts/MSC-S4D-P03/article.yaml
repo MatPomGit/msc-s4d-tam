@@ -50,7 +50,10 @@ study:
         name: Paired per-sequence change in predictive occupancy score under joint GNSS/vision degradation at fixed token-memory and compute budgets.
         unit: null
         definition: Paired per-sequence change in predictive occupancy score under joint GNSS/vision degradation at fixed token-memory and compute budgets.
-      secondary: []
+      secondary:
+      - name: Secondary outcomes
+        unit: null
+        definition: Secondary measures include recovery time after outage, stale-token false positives, peak memory, processing delay, and deterioration under individual failure mechanisms.
     analysis:
       methods:
       - Pre-register sequence-level paired contrasts and a factorial interaction test for combined degradation. Report grouped uncertainty intervals across independent environments and treat repeated frames as clustered. When human participants or independent trajectories are needed, their number must follow a documented power simulation or precision calculation after a feasible pilot. Report uncertainty, negative results and sensitivity to failure strata. Thresholds, model configurations and exclusion criteria must be frozen before final testing.

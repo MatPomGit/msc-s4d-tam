@@ -50,7 +50,10 @@ study:
         name: Worst GNSS-degradation stratum deficit from nominal held-out coverage of UAV localization error bounds under independently measured reference trajectories.
         unit: null
         definition: Worst GNSS-degradation stratum deficit from nominal held-out coverage of UAV localization error bounds under independently measured reference trajectories.
-      secondary: []
+      secondary:
+      - name: Secondary outcomes
+        unit: null
+        definition: Secondary measures include interval sharpness/width, absolute trajectory error, conditional coverage by GNSS regime, calibrated negative log likelihood where appropriate, and computational latency.
     analysis:
       methods:
       - Use sequence-bootstrap confidence intervals for empirical coverage and width. Stratify by environment and GNSS regime, freeze calibration thresholds before external tests and preserve failures in unsupported strata. When human participants or independent trajectories are needed, their number must follow a documented power simulation or precision calculation after a feasible pilot. Report uncertainty, negative results and sensitivity to failure strata. Thresholds, model configurations and exclusion criteria must be frozen before final testing.
