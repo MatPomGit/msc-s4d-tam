@@ -7,7 +7,7 @@
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \title{Persistence of Semantic 4D Tokens under Joint Sensor and GNSS Degradation in UAV Navigation}
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Version 0.3.0 -- 21 November 2026}
 \begin{document}
 \maketitle
@@ -15,6 +15,8 @@
 \begin{abstract}
 The retention and expiry policy of a tokenized world model can affect navigation utility when semantic observations and positioning fail simultaneously. This prospective study tests whether an explicit, quality-aware semantic-token lifecycle preserves predictive occupancy accuracy under joint sensor failure and GNSS degradation better than fixed-memory policies at equal memory budgets. The planned design replays identical flight or simulation sequences with synchronized camera dropout, corrupted semantics, and GNSS degradation, comparing token eviction, quality decay, and reintegration policies. The primary outcome is predictive-occupancy accuracy loss at fixed token-memory and compute budgets across jointly degraded sequences. No experimental estimates are reported.
 \end{abstract}
+\noindent\textbf{Keywords:} semantic 4D tokens, sensor degradation, GNSS outage, UAV navigation, persistence
+
 
 \section{Introduction}
 Fixed-time or FIFO token retention can either purge still-valid spatial structure prematurely or retain stale semantic tokens after simultaneous sensor and positioning failures. This protocol is framed as a falsifiable comparison that tests alternative explanations, documents measurement limits, and separates its hypotheses from related ARC Robo studies. Both the observation sources and interpretive assumptions must be fixed before any confirmatory comparison.
@@ -83,6 +85,9 @@ This protocol defines a falsifiable token-lifecycle study with matched memory an
 
 \section{Data and code availability}
 The source project \texttt{MatPomGit/arc-s4d-tam} remains the authority for the underlying research protocol; this local document is an ARC Robo prospective research plan rather than a duplicate final manuscript. Dataset permissions, input manifests, source commits, evaluation scripts, and permitted public artifacts will be identified in the final version. No participant records or proprietary instrumentation details are included here.
+\section{Limitations}
+These findings and protocols remain restricted to their specified simulation, sensor, or dataset assumptions. Physical hardware variability, unmodeled disturbances, and real-world operational deployment require separate validation.
+
 \begin{thebibliography}{9}
 \bibitem{source1} A Survey of Map Construction and Management Methods for Single Embodied Agents. Sensors 26(19), 6242 (2026). \url{https://doi.org/10.3390/s26196242}.
 \bibitem{source2} Integrity-Aware Hierarchical Navigation for UAVs Under GNSS Spoofing and Multi-Sensor Degradation. Drones 10(10), 738 (2026). \url{https://www.mdpi.com/2504-446X/10/10/738}.

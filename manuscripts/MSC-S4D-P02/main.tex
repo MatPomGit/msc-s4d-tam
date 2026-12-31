@@ -7,7 +7,7 @@
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \title{Calibration of UAV Localization Uncertainty under GNSS Degradation and Environmental Shift}
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Version 0.3.0 -- 21 November 2026}
 \begin{document}
 \maketitle
@@ -15,6 +15,8 @@
 \begin{abstract}
 Localization confidence can become unreliable when satellite positioning degrades and previously unseen scenes alter the uncertainty structure. This prospective study asks whether shift-aware calibration preserves nominal out-of-sample localization-error coverage under degraded GNSS and changed scene conditions. The planned design uses versioned localization estimates and independently referenced UAV trajectories from separate domains and GNSS-degradation strata, freezing the uncertainty estimator prior to held-out calibration assessment. The primary outcome is empirical coverage error of preregistered localization-error bounds on held-out sequences under environmental and GNSS shifts. No experimental estimates are reported.
 \end{abstract}
+\noindent\textbf{Keywords:} UAV localization, uncertainty calibration, GNSS degradation, autonomous navigation, state estimation
+
 
 \section{Introduction}
 Uncertainty estimates tuned on clear-sky development flights frequently under-cover true positioning error when GNSS degrades or visual environments change. This protocol is framed as a falsifiable comparison that tests alternative explanations, documents measurement limits, and separates its hypotheses from related ARC Robo studies. Both the observation sources and interpretive assumptions must be fixed before any confirmatory comparison.
@@ -83,6 +85,9 @@ This protocol defines a falsifiable cross-environment uncertainty-calibration st
 
 \section{Data and code availability}
 The source project \texttt{MatPomGit/arc-s4d-tam} remains the authority for the underlying research protocol; this local document is an ARC Robo prospective research plan rather than a duplicate final manuscript. Dataset permissions, input manifests, source commits, evaluation scripts, and permitted public artifacts will be identified in the final version. No participant records or proprietary instrumentation details are included here.
+\section{Limitations}
+These findings and protocols remain restricted to their specified simulation, sensor, or dataset assumptions. Physical hardware variability, unmodeled disturbances, and real-world operational deployment require separate validation.
+
 \begin{thebibliography}{9}
 \bibitem{source1} Integrity-Aware Hierarchical Navigation for UAVs Under GNSS Spoofing and Multi-Sensor Degradation. Drones 10(10), 738 (2026). \url{https://www.mdpi.com/2504-446X/10/10/738}.
 \bibitem{source2} RTK and PPK GNSS Positioning Accuracy Assessment for UAVs Using a PPS-Synchronized Robotic Total Station. Sensors 26(15), 4907 (2026). \url{https://doi.org/10.3390/s26154907}.
