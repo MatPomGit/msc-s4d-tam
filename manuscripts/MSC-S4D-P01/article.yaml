@@ -14,6 +14,7 @@ metadata:
     path: manuscripts/MSC-S4D-P01/main.tex
     format: latex
   study_plan: manuscripts/MSC-S4D-P01/article.yaml
+  area: uav-navigation
 overview: |
   # S4D-TAM manuscript
 
@@ -61,20 +62,56 @@ study:
   formal:
     schema_version: 1
     paper_id: MSC-S4D-P01
-    study_type: methods
-    research_question: null
-    hypotheses: []
+    study_type: systems
+    research_question: Does persistent semantic 4D tokenized spatial memory (S4D-TAM) reduce redundant image processing and improve navigation accuracy, forecasting, safety, and efficiency in GNSS-degraded environments relative to single-component ablations and external baselines?
+    hypotheses:
+    - id: H1
+      statement: 'Semantics improve navigation in scenarios containing dynamic objects. Primary endpoint: mission success; secondary: collisions per kilometer and semantic mIoU.'
+      status: proposed
+    - id: H2
+      statement: 'Temporal state improves 1 s future-state prediction. Primary endpoint: forecast occupancy IoU at 1 s; secondary: flow EPE and temporal flip rate.'
+      status: proposed
+    - id: H3
+      statement: 'Calibrated uncertainty reduces navigation risk. Primary endpoint: collisions per kilometer; secondary: ECE, NLL, and near misses.'
+      status: proposed
+    - id: H4
+      statement: 'Topological support increases mission success. Primary endpoint: mission success; secondary: path efficiency and ATE RMSE.'
+      status: proposed
+    - id: H5
+      statement: 'Reference-map support reduces localization error. Primary endpoint: ATE RMSE; secondary: RPE and final drift percentage.'
+      status: proposed
+    - id: H6
+      statement: 'Predictive risk modeling reduces collisions. Primary endpoint: collisions per kilometer; secondary: near misses and minimum clearance.'
+      status: proposed
+    - id: H7
+      statement: 'Token lifecycle management reduces computational cost without materially degrading navigation quality. Requires lower p95 latency and non-inferior mission success (2 percentage-point margin); secondary: map bytes and peak RSS.'
+      status: proposed
     design:
-      type: null
-      unit_of_analysis: null
-      population: null
-      sample_size: null
+      type: 'Two-level evaluation: external system comparison (ORB-SLAM3, VINS-Mono, FAST-LIO2, LIO-SAM) and internal single-component ablation study (H1-H7) with environment/flight-level splits.'
+      unit_of_analysis: 'Sequence or mission (80 paired offline test sequences: 20 per dataset across TartanAir, Blackbird, MARSIM, AeroVerse; plus 30 SIL scenarios x 5 seeds, 20 HIL scenarios x 5 seeds, 20 paired real-flight missions when safety gates open).'
+      population: Aerial-robotics navigation benchmarks (TartanAir, Blackbird, MARSIM, AeroVerse; cohort frozen-2026-01).
+      sample_size: 80
     outcomes:
-      primary: null
-      secondary: []
+      primary:
+        name: Preregistered primary endpoints across localization, forecasting, safety, and efficiency
+        unit: mixed (m, IoU, proportion, count/km, ms, bytes)
+        definition: ATE RMSE after SE(3) rigid alignment without scale optimization; occupancy IoU at 1 s (and 3 s); mission success rate and collisions per kilometer; p95 processing latency and persistent map-memory footprint.
+      secondary:
+      - name: Localization
+        unit: null
+        definition: RPE translation RMSE, final drift (m and %), rotation RPE, relocalization success rate, time-to-relocalize.
+      - name: Semantics & Forecasting
+        unit: null
+        definition: mIoU, macro F1, flow EPE, Brier score, NLL, ECE, temporal flip rate.
+      - name: Navigation & Resources
+        unit: null
+        definition: Near misses, minimum obstacle clearance, path efficiency, map bytes, peak RSS.
     analysis:
-      methods: []
-      validation: null
+      methods:
+      - Paired mean differences with 95% BCa bootstrap confidence intervals (10,000 resamples) at sequence/mission level.
+      - Mission success modeled as paired scenario-level binary probability outcome; distance-normalized event counts via Poisson or negative-binomial GLM with log-distance offset.
+      - Family-wise error rate controlled at alpha=0.05 via sequential Holm step-down procedure across H1-H7; H7 includes 2 percentage-point non-inferiority margin on mission success.
+      validation: Environment/flight-level disjoint train/calibration/test splits; immutable dataset SHA-256 manifests; separate SIL/HIL/field safety gates.
   description: ''
   provenance: |-
     # Created during ARC 2.0.0 standardization from existing main.tex, README.md, and ROADMAP.md.
@@ -109,7 +146,7 @@ publication:
     preprint_url: null
     preregistration_url: null
     publication_url: null
-  strategy: ''
+  strategy: 'Primary target: Journal of Field Robotics (Wiley), Regular Article. Requires representative field or field-analog validation per publication path (PUBLICATION_PATH.md).'
 evidence:
   study:
     empirical_results: not_available
