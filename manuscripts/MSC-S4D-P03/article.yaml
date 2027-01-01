@@ -2,7 +2,7 @@ schema_version: 1
 metadata:
   schema_version: 3
   id: MSC-S4D-P03
-  completion_percent: null
+  completion_percent: 15
   title: Trwałość tokenów semantycznych 4D UAV podczas równoczesnej degradacji sensorów
   area: navigation
   research_state: deferred
