@@ -2,6 +2,7 @@ schema_version: 1
 metadata:
   schema_version: 3
   id: MSC-S4D-P02
+  completion_percent: null
   title: Kalibracja niepewności lokalizacji drona przy degradacji GNSS i zmianie środowiska
   area: navigation
   research_state: deferred
